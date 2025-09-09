@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Text-to-Speech (Browser Voices)</title>
+  <meta name="description" content="Free browser-based text-to-speech. Uses your device's built-in voices. No sign-up required." />
+
+  <!-- AdSense (enable ONLY after your site is approved; replace the client ID) -->
+  <!--
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+          crossorigin="anonymous"></script>
+  -->
+
+  <style>
+    :root{ --bg:#0b1020; --fg:#e8ebff; --sub:#9aa3c7; --card:#121835; --accent:#4da3ff }
+    *{ box-sizing:border-box }
+    body{ margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; background:linear-gradient(180deg,#0b1020,#0e1430); color:var(--fg)}
+    header{ padding:20px 16px; text-align:center; border-bottom:1px solid #1a234d }
+    header h1{ margin:0; font-size:1.4rem }
+    main{ max-width:900px; margin:24px auto; padding:0 16px }
+    .card{ background:var(--card); border:1px solid #1a234d; border-radius:16px; padding:16px; box-shadow:0 8px 24px rgb(0 0 0 / 0.25) }
+    .controls{ display:grid; grid-template-columns:1fr; gap:12px; }
+    label{ font-size:.9rem; color:var(--sub) }
+    textarea{ width:100%; min-height:140px; padding:12px; border-radius:12px; border:1px solid #24306b; background:#0c1436; color:var(--fg); resize:vertical }
+    select, input[type="range"]{ width:100% }
+    .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px }
+    .grid-2{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px }
+    button{ cursor:pointer; border:0; border-radius:12px; padding:12px 14px; background:var(--accent); color:#071225; font-weight:600 }
+    button.secondary{ background:#24306b; color:var(--fg) }
+    .row{ display:flex; gap:8px; flex-wrap:wrap }
+    .muted{ color:var(--sub); font-size:.85rem }
+    .adshell{ margin:18px 0; background:#0f1533; border:1px dashed #2c3a86; border-radius:12px; padding:8px; text-align:center; color:#8ea0da }
+    footer{ text-align:center; color:#7c88b5; padding:32px 16px }
+    .banner{ position:fixed; left:0; right:0; bottom:0; background:#0c1436; border-top:1px solid #1a234d; padding:10px 14px; display:flex; gap:10px; align-items:center; z-index:9999 }
+    .banner button{ padding:8px 10px }
+    @media (max-width:720px){ .grid-3{ grid-template-columns:1fr } .grid-2{ grid-template-columns:1fr } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Free Text-to-Speech (Local Browser Voices)</h1>
+    <div class="muted">No server, no API cost. Voices depend on the user's device & browser.</div>
+  </header>
+
+  <main>
+    <!-- Top ad slot (insert AdSense unit after approval) -->
+    <div class="adshell">Top Ad Slot — Add your ad tag here after approval</div>
+
+    <section class="card" aria-label="Text to speech">
+      <div class="controls">
+        <label for="text">Your text <span id="count" class="muted">0 / 1500</span></label>
+        <textarea id="text" maxlength="1500" placeholder="Type or paste text…"></textarea>
+
+        <div class="grid-2">
+          <div>
+            <label for="voice">Voice</label>
+            <select id="voice" aria-label="Voice select"></select>
+          </div>
+          <div>
+            <label for="lang">Language filter</label>
+            <select id="lang">
+              <option value="">All languages</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label for="rate">Rate <span id="rateVal" class="muted">1.0×</span></label>
+            <input id="rate" type="range" min="0.5" max="1.5" value="1" step="0.1" />
+          </div>
+          <div>
+            <label for="pitch">Pitch <span id="pitchVal" class="muted">1.0</span></label>
+            <input id="pitch" type="range" min="0" max="2" value="1" step="0.1" />
+          </div>
+          <div>
+            <label for="volume">Volume <span id="volumeVal" class="muted">1.0</span></label>
+            <input id="volume" type="range" min="0" max="1" value="1" step="0.1" />
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="speak">▶ Speak</button>
+          <button id="pause" class="secondary">⏸ Pause</button>
+          <button id="resume" class="secondary">⏵ Resume</button>
+          <button id="stop" class="secondary">⏹ Stop</button>
+        </div>
+
+        <div class="muted">Tip: voice list depends on your OS/browser. Chrome + Windows usually has the most options.</div>
+      </div>
+    </section>
+
+    <!-- Inline ad slot -->
+    <div class="adshell">In-content Ad Slot — Add your ad tag here after approval</div>
+
+    <section class="card">
+      <h2 style="margin-top:0">FAQ</h2>
+      <p><strong>Can I download MP3?</strong> Not with this free browser-only approach. Downloadable audio requires a server TTS API. This page focuses on a totally free, zero-backend option.</p>
+      <p><strong>Are pop-ups allowed with AdSense?</strong> No. Google doesn’t allow Google ads in pop-ups/pop-unders and disallows sites that trigger pop-unders at all. If you want popunder networks, you can’t use AdSense on the same site.</p>
+    </section>
+
+    <!-- Bottom ad slot -->
+    <div class="adshell">Bottom Ad Slot — Add your ad tag here after approval</div>
+  </main>
+
+  <footer>
+    <small>Built with the Web Speech API. Voices vary per device. Please use responsibly.</small>
+  </footer>
+
+  <!-- Basic consent banner (placeholder; for EEA/UK use a certified CMP) -->
+  <div id="consent" class="banner" role="dialog" aria-live="polite" aria-label="Consent">
+    <div class="muted">We use cookies for analytics/ads. By using this site you agree.</div>
+    <div class="row" style="margin-left:auto">
+      <button id="ok">OK</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== Consent banner =====
+    const consentKey = 'consent-ok';
+    if(localStorage.getItem(consentKey)==='1'){ document.getElementById('consent').style.display='none'; }
+    document.getElementById('ok').onclick = () => { localStorage.setItem(consentKey,'1'); document.getElementById('consent').style.display='none'; };
+
+    // ===== TTS logic =====
+    const textEl = document.getElementById('text');
+    const voiceEl = document.getElementById('voice');
+    const langEl = document.getElementById('lang');
+    const rateEl = document.getElementById('rate');
+    const pitchEl = document.getElementById('pitch');
+    const volumeEl = document.getElementById('volume');
+    const rateVal = document.getElementById('rateVal');
+    const pitchVal = document.getElementById('pitchVal');
+    const volumeVal = document.getElementById('volumeVal');
+    const countEl = document.getElementById('count');
+
+    const state = {
+      get voices(){ return speechSynthesis.getVoices() || []; },
+      current: null,
+    };
+
+    function populateLanguages(){
+      const langs = Array.from(new Set(state.voices.map(v => v.lang))).sort();
+      langEl.innerHTML = '<option value="">All languages</option>' + langs.map(l => `<option value="${l}">${l}</option>`).join('');
+    }
+
+    function populateVoices(){
+      const filter = langEl.value;
+      const voices = state.voices.filter(v => !filter || v.lang === filter);
+      voiceEl.innerHTML = voices.map((v,i) => `<option value="${v.name}">${v.name} — ${v.lang}${v.default ? ' (default)':''}</option>`).join('');
+      const saved = localStorage.getItem('voiceName');
+      if(saved){ const opt = Array.from(voiceEl.options).find(o => o.value === saved); if(opt){ voiceEl.value = saved; } }
+    }
+
+    function onVoicesChanged(){
+      populateLanguages();
+      populateVoices();
+    }
+
+    speechSynthesis.onvoiceschanged = onVoicesChanged;
+    setTimeout(onVoicesChanged, 100);
+
+    [rateEl,pitchEl,volumeEl].forEach(input => {
+      const key = 'tts-'+input.id; const saved = localStorage.getItem(key);
+      if(saved!==null){ input.value = saved; }
+      input.oninput = () => { localStorage.setItem(key, input.value); syncLabels(); };
+    });
+
+    function syncLabels(){
+      rateVal.textContent = parseFloat(rateEl.value).toFixed(1) + '×';
+      pitchVal.textContent = parseFloat(pitchEl.value).toFixed(1);
+      volumeVal.textContent = parseFloat(volumeEl.value).toFixed(1);
+      countEl.textContent = textEl.value.length + ' / ' + textEl.maxLength;
+    }
+    syncLabels();
+    textEl.addEventListener('input', syncLabels);
+
+    langEl.addEventListener('change', populateVoices);
+
+    function speak(){
+      const txt = textEl.value.trim(); if(!txt){ return; }
+      const utter = new SpeechSynthesisUtterance(txt);
+      const vname = voiceEl.value;
+      const voice = state.voices.find(v => v.name === vname);
+      if(voice){ utter.voice = voice; localStorage.setItem('voiceName', voice.name); }
+      utter.rate = parseFloat(rateEl.value);
+      utter.pitch = parseFloat(pitchEl.value);
+      utter.volume = parseFloat(volumeEl.value);
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+    }
+
+    document.getElementById('speak').onclick = speak;
+    document.getElementById('pause').onclick = () => speechSynthesis.pause();
+    document.getElementById('resume').onclick = () => speechSynthesis.resume();
+    document.getElementById('stop').onclick = () => speechSynthesis.cancel();
+  </script>
+</body>
+</html>
